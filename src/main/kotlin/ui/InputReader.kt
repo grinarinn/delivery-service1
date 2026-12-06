@@ -42,7 +42,8 @@ class InputReader {
         while (true) {
             val number = readText(prompt).replace(',', '.').toDoubleOrNull()
             when {
-                number == null -> println("  Нужно ввести число, например 12.5")
+                // isFinite() отсекает "особые" значения NaN и Infinity
+                number == null || !number.isFinite() -> println("  Нужно ввести число, например 12.5")
                 number < min -> println("  Число не может быть меньше $min.")
                 else -> return number
             }
