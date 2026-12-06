@@ -64,10 +64,7 @@ class ConsoleMenu(
     private fun createOrder() {
         println("-- Новый заказ --")
         val name = input.readNotEmpty("Имя клиента")
-        val phone = input.readNotEmpty("Телефон")
-        // если телефон кривой, Client кинет IllegalArgumentException, и мы вернёмся в меню
-        val client = Client(name, phone)
-
+        val client=readClient(name)
         val address = input.readNotEmpty("Адрес доставки")
         val distance = input.readDouble("Расстояние до адреса, км")
         val order = service.createOrder(client, address, distance)
@@ -76,6 +73,18 @@ class ConsoleMenu(
         readItemsInto(order)
         println("Заказ №${order.id} создан.")
         printer.printFull(order)
+    }
+    /** Спрашивает телефон, пока не введут правильный, и создаёт клиента */
+    private fun readClient(name: String): Client {
+        while (true) {
+            val phone = input.readNotEmpty("Телефон")
+            try {
+                return Client(name, phone)
+            } catch (e: IllegalArgumentException) {
+                // показываем ошибку и спрашиваем телефон ещё раз
+                println("  ${e.message}")
+            }
+        }
     }
 
     private fun addItemsToOrder() {
